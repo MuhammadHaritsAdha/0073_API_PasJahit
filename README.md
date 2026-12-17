@@ -43,40 +43,31 @@ Layanan Backend REST API untuk aplikasi manajemen usaha jahit **PasJahit** berba
 
 ## 3. Progress Mingguan (Weekly Progress)
 
-### Minggu 1 (Pertemuan 9–10, 12–18 November 2026)
-**Penyusunan SRS bagian awal (tanpa kode):**
-- Bab 1: tujuan dokumen, konvensi penulisan dan kode `REQ`, target pembaca, ruang lingkup dan batasan PasJahit, referensi, serta singkatan.
-- Bab 2: perspektif produk, ringkasan fitur, kelas pengguna `admin` dan `tailor`, lingkungan operasi, batasan desain, dan asumsi.
+Berikut adalah linimasa pengembangan proyek PasJahit (Backend REST API) berdasarkan riwayat git commit:
 
-### Minggu 2 (Pertemuan 10–11, 19–25 November 2026)
-**Penyusunan SRS bagian fitur (tanpa kode):**
-- Bab 3: deskripsi dan prioritas fitur, skenario *Stimulus/Response*, serta kebutuhan fungsional untuk autentikasi, pelanggan, katalog model pakaian, pesanan dan ukuran tubuh, serta jadwal fitting.
+📅 **Minggu 1 (12 – 18 November 2026)**
+- **Perancangan Konsep**: Merancang konsep dan ruang lingkup proyek, aktor sistem (`admin` dan `tailor`), serta arsitektur awal. Tahap ini berfokus pada dokumen dan belum menghasilkan commit kode.
 
-### Minggu 3 (Pertemuan 11–12, 26 November–3 Desember 2026)
-**Penyusunan, pelengkapan, dan revisi SRS (tanpa kode):**
-- Bab 4–6 dan Appendix A: kebutuhan antarmuka eksternal, kebutuhan nonfungsional dan lainnya, serta glosarium.
-- SRS v0.1 disusun pada 20 November 2026; revisi v0.2–v0.4 dilakukan pada 1–3 Desember 2026.
-- Revisi menambahkan Manajemen Karyawan dan Ekspor/Baca File Lokal, aturan peran dan alur fitting, kebutuhan keamanan dan basis data, ERD, Use Case Diagram, Activity Diagram, Kamus Data, dan Issues List.
-- **Hasil:** SRS v0.4 selesai dan dikumpulkan. Tidak ada commit kode pada minggu ini.
+📅 **Minggu 2 (19 – 25 November 2026)**
+- **Analisis Kebutuhan & Rancangan API**: Menyusun kebutuhan fungsional, skenario *Stimulus/Response*, skema data, dan rancangan *endpoint* REST API. Tahap ini belum menghasilkan commit kode.
 
-### Minggu 4 (Pertemuan 12–13, 4–10 Desember 2026)
-- Setup repositori backend, konfigurasi `.gitignore` untuk mengecualikan `.env` dan `node_modules/` — commit `ca6e808`.
-- Inisialisasi konfigurasi proyek Node.js/Express.js dan dependensi — commit `6efca60`.
-- Pembuatan DDL PostgreSQL untuk enam tabel sesuai kamus data — commit `3a33b77`.
-- Penambahan entry point awal server Express.js — commit `c34bdd0`.
+📅 **Minggu 3 (26 November – 3 Desember 2026)**
+- **Finalisasi Spesifikasi**: Menyelesaikan spesifikasi API, kebutuhan keamanan, dan kamus data enam tabel PostgreSQL dalam dokumen SRS v0.1–v0.4. Tahap ini belum menghasilkan commit kode.
 
-### Minggu 5 (Pertemuan 13–14, 11–17 Desember 2026)
-- Konfigurasi pool PostgreSQL Supabase Session Pooler — commit `a3c4e41`; penambahan seeding akun admin — commit `a5abe10`.
-- Implementasi helper pembuatan, verifikasi, dan hashing JWT — commit `dc02d8e`; middleware autentikasi JWT dan otorisasi peran — commit `f77698c`.
-- Implementasi controller login, refresh token, dan logout — commit `2b18475`; routing `/api/auth` — commit `81ac5a3`; pendaftaran rute pada server Express.js — commit `255d92d`.
-- Pengujian `/api/health` serta endpoint login, refresh, dan logout dengan Postman; seluruh endpoint tersebut telah teruji merespons HTTP 200 OK. Implementasi endpoint yang diuji tercatat pada commit `255d92d` (server dan health check), `2b18475` (controller), serta `81ac5a3` (routing autentikasi).
-- Pembaruan versi dependensi Express.js dan PostgreSQL (`pg`) — commit `ace3d69`.
+📅 **Minggu 4 (4 – 10 Desember 2026)**
+- **Tahap Perencanaan**: Belum ada commit backend dalam rentang tanggal ini pada riwayat Git yang diperiksa.
 
-### Minggu 6 (Pertemuan 14–15, 18–24 Desember 2026)
-- **Rencana/target:** mulai implementasi lima modul CRUDS: pelanggan, model pakaian, pesanan, fitting, dan pengguna.
+📅 **Minggu 5 (11 – 17 Desember 2026)**
+- **Inisialisasi & Setup Proyek** ( `251fb1b`, `ca6e808`, `6efca60`, `ace3d69` ): Membuat repositori dan README awal, mengatur `.gitignore`, serta menyiapkan `package.json` dan dependensi Express, `pg`, dan JWT.
+- **Basis Data & Seeding PostgreSQL** ( `3a33b77`, `a3c4e41`, `a5abe10` ): Menambahkan DDL enam tabel PostgreSQL Supabase (`database/schema.sql`), konfigurasi koneksi pool (`src/config/db.js`), dan skrip *seeding* akun `admin` (`database/seed.js`).
+- **Sistem Autentikasi & Otorisasi JWT** ( `c34bdd0`, `dc02d8e`, `f77698c`, `2b18475`, `81ac5a3`, `255d92d` ): Membuat entry point Express dan `/api/health`, helper token dan hashing, middleware autentikasi dan otorisasi peran, serta controller dan rute `/api/auth` untuk `login`, `refresh`, dan `logout`. Endpoint tersebut telah diuji melalui Postman dan merespons `200 OK`.
+- **Dokumentasi Proyek** ( `c8fcb29`, `38739a1` ): Merapikan README, lalu memperbaruinya dengan status fitur, progres pengembangan, panduan menjalankan, dan struktur repositori.
 
-### Minggu 7 (Pertemuan 15–16, 25–29 Desember 2026)
-- **Rencana/target:** melanjutkan dan menguji lima modul CRUDS serta integrasi endpoint.
+📅 **Minggu 6 (18 – 24 Desember 2026)**
+- *(isi setelah dikerjakan)*
+
+📅 **Minggu 7 (25 – 29 Desember 2026)**
+- *(isi setelah dikerjakan)*
 
 ---
 
