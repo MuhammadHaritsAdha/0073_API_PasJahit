@@ -2,6 +2,9 @@
 
 Layanan Backend REST API untuk aplikasi manajemen usaha jahit **PasJahit** berbasis **Node.js**, **Express.js**, dan **PostgreSQL** di Supabase, dengan autentikasi **JWT** (*Access Token* dan *Refresh Token*) serta otorisasi berbasis peran (`admin` dan `tailor`). Proyek akhir mata kuliah **Pengembangan Aplikasi Mobile 2026**.
 
+- **Live API (Vercel):** https://0073pasjahitpws.vercel.app
+- **Swagger UI:** https://0073pasjahitpws.vercel.app/api-docs
+
 - **Mahasiswa:** Muhammad Harits Adha (NIM `20240140073`)
 - **Dosen Pengampu:** Haris Setyawan, S.T., M.Eng
 - **Repositori Mobile (Android):** [0073_PasJahit](https://github.com/MuhammadHaritsAdha/0073_PasJahit)
@@ -29,15 +32,16 @@ Layanan Backend REST API untuk aplikasi manajemen usaha jahit **PasJahit** berba
 | Modul / Komponen | Status | Catatan |
 | :--- | :-: | :--- |
 | Perancangan ERD, Kamus Data & Spesifikasi API | ✅ | SRS v0.4 selesai; mencakup ERD, kamus data, dan spesifikasi API. |
-| Setup proyek Express.js & koneksi PostgreSQL | ✅ | Express.js, Supabase PostgreSQL Session Pooler dengan RLS aktif, 6 tabel DDL, seeding admin, dan `/api/health` merespons HTTP 200 OK. |
-| Autentikasi JWT, Refresh Token & Role Middleware | ✅ | `POST /api/auth/login`, `/api/auth/refresh`, dan `/api/auth/logout` telah diuji dengan Postman dan merespons HTTP 200 OK. |
-| CRUDS Pelanggan (`/api/customers`) | ⬜ | Belum dimulai. |
-| CRUDS Model Pakaian (`/api/garment-models`) | ⬜ | Belum dimulai. |
-| CRUDS Pesanan (`/api/orders`) | ⬜ | Belum dimulai. |
-| CRUDS Fitting (`/api/fittings`) | ⬜ | Belum dimulai. |
-| CRUDS Pengguna (`/api/users`) | ⬜ | Belum dimulai. |
+| Setup proyek Express.js & koneksi PostgreSQL | ✅ | Express.js, Sequelize ORM/CLI, Supabase PostgreSQL, seeding admin, dan `/api/health` merespons HTTP 200 OK. |
+| Autentikasi JWT, Refresh Token & Role Middleware | ✅ | `POST /api/auth/login`, `/api/auth/refresh`, dan `/api/auth/logout` tersedia dengan middleware autentikasi dan otorisasi peran. |
+| CRUDS Pelanggan (`/api/customers`) | ✅ | Modul CRUDS pelanggan tersedia. |
+| CRUDS Model Pakaian (`/api/garment-models`) | ✅ | Modul CRUDS model pakaian tersedia. |
+| CRUDS Pesanan (`/api/orders`) | ✅ | Modul CRUDS pesanan tersedia. |
+| CRUDS Fitting (`/api/fittings`) | ✅ | Modul CRUDS fitting tersedia. |
+| CRUDS Pengguna (`/api/users`) | ✅ | Modul CRUDS pengguna khusus admin tersedia. |
+| Dokumentasi Swagger UI & Deployment Vercel | ✅ | Dokumentasi tersedia di `/api-docs`; deployment diuji melalui `/api/health` dan `/api/users`. |
 
-> Status diperbarui per 17 Desember 2026.
+> Status diperbarui per 24 Desember 2026.
 
 ---
 
@@ -57,17 +61,14 @@ Berikut adalah linimasa pengembangan proyek PasJahit (Backend REST API) berdasar
 📅 **Minggu 4 (4 – 10 Desember 2026)**
 - **Tahap Perencanaan**: Belum ada commit backend dalam rentang tanggal ini pada riwayat Git yang diperiksa.
 
-📅 **Minggu 5 (11 – 17 Desember 2026)**
-- **Inisialisasi & Setup Proyek** ( `251fb1b`, `ca6e808`, `6efca60`, `ace3d69` ): Membuat repositori dan README awal, mengatur `.gitignore`, serta menyiapkan `package.json` dan dependensi Express, `pg`, dan JWT.
-- **Basis Data & Seeding PostgreSQL** ( `3a33b77`, `a3c4e41`, `a5abe10` ): Menambahkan DDL enam tabel PostgreSQL Supabase (`database/schema.sql`), konfigurasi koneksi pool (`src/config/db.js`), dan skrip *seeding* akun `admin` (`database/seed.js`).
-- **Sistem Autentikasi & Otorisasi JWT** ( `c34bdd0`, `dc02d8e`, `f77698c`, `2b18475`, `81ac5a3`, `255d92d` ): Membuat entry point Express dan `/api/health`, helper token dan hashing, middleware autentikasi dan otorisasi peran, serta controller dan rute `/api/auth` untuk `login`, `refresh`, dan `logout`. Endpoint tersebut telah diuji melalui Postman dan merespons `200 OK`.
-- **Dokumentasi Proyek** ( `c8fcb29`, `38739a1` ): Merapikan README, lalu memperbaruinya dengan status fitur, progres pengembangan, panduan menjalankan, dan struktur repositori.
+📅 **Minggu 5 (11 - 17 Desember 2026)**
+- Konfigurasi Sequelize ORM/CLI, koneksi Supabase PostgreSQL, migrasi model Sequelize, *seeding* admin, dan penyesuaian autentikasi JWT. Commit: `d4ef2da` (konfigurasi), `e1dbd0f` (migrasi model dan penyesuaian).
 
-📅 **Minggu 6 (18 – 24 Desember 2026)**
-- *(isi setelah dikerjakan)*
+📅 **Minggu 6 (18 - 24 Desember 2026)**
+- Penyelesaian lima modul CRUDS (`/api/users`, `/api/customers`, `/api/garment-models`, `/api/orders`, `/api/fittings`), dokumentasi Swagger UI (`/api-docs`), dan deployment Vercel. Endpoint `/api/health` dan `/api/users` teruji `200 OK`. Commit modul dan Swagger UI: `21e52f3`, `123d9f3`, `00ec4fa`, `c647d91`, `bed96ed`, `7e10e40`.
 
-📅 **Minggu 7 (25 – 29 Desember 2026)**
-- *(isi setelah dikerjakan)*
+📅 **Minggu 7 (25 - 29 Desember 2026)**
+- Target integrasi penuh dengan aplikasi mobile Android `0073_PasJahit` dan pengujian end-to-end.
 
 ---
 
