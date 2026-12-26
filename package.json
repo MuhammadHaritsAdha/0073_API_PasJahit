@@ -2,10 +2,10 @@
   "name": "0073_api_pasjahit",
   "version": "0.1.0",
   "description": "Backend REST API PasJahit (Node.js, Express.js, PostgreSQL)",
-  "main": "src/index.js",
+  "main": "index.js",
   "scripts": {
-    "start": "node src/index.js",
-    "dev": "node --watch src/index.js"
+    "start": "node index.js",
+    "dev": "node --watch index.js"
   },
   "dependencies": {
     "bcrypt": "^5.1.1",

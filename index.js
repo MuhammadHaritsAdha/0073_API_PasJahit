@@ -1,9 +1,8 @@
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
-const swaggerUi = require('swagger-ui-express');
 
-const swaggerDocument = require('./config/swagger');
+const openapiDocument = require('./docs/openapi.json');
 const authRoutes = require('./routes/authRoutes');
 const userRoutes = require('./routes/userRoutes');
 const customerRoutes = require('./routes/customerRoutes');
@@ -17,8 +16,38 @@ const PORT = process.env.PORT || 3000;
 app.use(cors());
 app.use(express.json());
 
-// Dokumentasi Swagger UI
-app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
+// Endpoint JSON spesifikasi OpenAPI
+app.get('/api-docs/openapi.json', (req, res) => {
+  res.status(200).json(openapiDocument);
+});
+
+// Halaman Dokumentasi Swagger UI (CDN, aman untuk Vercel Serverless)
+app.get('/api-docs', (req, res) => {
+  res.setHeader('Content-Type', 'text/html');
+  res.send(`<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>PasJahit REST API Docs</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/5.17.14/swagger-ui.min.css" />
+</head>
+<body>
+  <div id="swagger-ui"></div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/5.17.14/swagger-ui-bundle.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/5.17.14/swagger-ui-standalone-preset.js"></script>
+  <script>
+    window.onload = () => {
+      SwaggerUIBundle({
+        url: '/api-docs/openapi.json',
+        dom_id: '#swagger-ui',
+        presets: [SwaggerUIBundle.presets.apis, SwaggerUIStandalonePreset],
+        layout: 'StandaloneLayout'
+      });
+    };
+  </script>
+</body>
+</html>`);
+});
 
 // Cek status server
 app.get('/api/health', (req, res) => {
@@ -29,7 +58,7 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-// Daftarkan 6 modul API
+// Daftarkan rute API
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/customers', customerRoutes);
@@ -48,7 +77,6 @@ app.use((err, req, res, next) => {
   res.status(500).json({ message: 'Terjadi kesalahan pada server' });
 });
 
-// Hanya jalankan listen saat tidak di lingkungan serverless Vercel
 if (process.env.VERCEL !== '1') {
   app.listen(PORT, () => {
     console.log(`Server PasJahit API berjalan di http://localhost:${PORT}`);

@@ -12,7 +12,7 @@ const pool = new Pool({
   ssl: sslConfig
 });
 
-// Koneksi Sequelize ORM (untuk model di src/models/)
+// Koneksi Sequelize ORM (untuk model di models/)
 const sequelize = new Sequelize(process.env.DATABASE_URL, {
   dialect: 'postgres',
   logging: false,
