@@ -1,6 +1,6 @@
 require('dotenv').config();
 const bcrypt = require('bcrypt');
-const { sequelize, User } = require('../src/models');
+const { sequelize, User } = require('../models');
 
 async function seedAdmin() {
   try {
